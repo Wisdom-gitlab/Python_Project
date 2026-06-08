@@ -1,7 +1,7 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #E6E6FA;
+   background-color :bisque;
 ;
     color: #333;
     display: flex;
@@ -50,7 +50,7 @@ p {
     display: inline-block;
     margin-top: 20px;
     padding: 10px 15px;
-    background: #007bff;
+    background: green;
     color: white;
     text-decoration: none;
     border-radius: 6px;
