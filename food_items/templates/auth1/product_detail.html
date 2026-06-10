@@ -1,24 +1,42 @@
-{% load static %}<!DOCTYPE html>
-<html lang="en">
+{% load static %}
+
+<!DOCTYPE html><html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>{{ product.name }}</title>
     <link rel="stylesheet" href="{% static 'style/product_detail.css' %}">
 </head>
-<body>
-    
+<body><div class="product-container"><div class="product-card">
 
+    <div class="image-section">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+    </div>
 
-<div class="container">
-    <h2>{{ product.name }}</h2>
+    <div class="details-section">
+        <h1>{{ product.name }}</h1>
 
-    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        <p class="description">
+            {{ product.description }}
+        </p>
 
-    <p>{{ product.description }}</p>
-    <p>${{ product.price }}</p>
+        <div class="price">
+            ${{ product.price }}
+        </div>
 
-    <a href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
+        <div class="buttons">
+            <a href="{% url 'add_to_cart' product.id %}" class="cart-btn">
+                Add to Cart
+            </a>
+
+            <a href="{% url 'home' %}" class="home-btn">
+                Return to Home
+            </a>
+        </div>
+
+    </div>
+
 </div>
-</body>
+
+</div></body>
 </html>
